@@ -29,7 +29,7 @@ export default function ContractInfoSection({ form, errors, setField }) {
         </Field>
 
         <Field label="Nomor Kontrak" error={errors.fields.nomor}>
-          <Input id="nomor-kontrak" name="nomor_kontrak" type="text" mono placeholder="Contoh: 001/SPK/XII/2026" {...bind('nomor')} />
+          <Input id="nomor-kontrak" name="nomor_kontrak" type="text" mono placeholder="Contoh: 0046.SPBL/DAN.01.02/F16090000/2026" {...bind('nomor')} />
         </Field>
 
         <Field label="Tanggal Kontrak" error={errors.fields.tanggal}>

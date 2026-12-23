@@ -1,0 +1,22 @@
+@layer base {
+  body {
+    @apply bg-background font-body text-on-surface antialiased;
+  }
+
+  /* Atribut [hidden] harus menang atas utility display (flex, grid, dll). */
+  [hidden] {
+    display: none !important;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+}

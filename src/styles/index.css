@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";

@@ -1,0 +1,121 @@
+/* Komponen yang dipakai berulang. Layout sekali pakai tetap
+   memakai utility Tailwind langsung di JSX. */
+@layer components {
+  /* ---------- Kartu ---------- */
+  .card {
+    @apply flex flex-col gap-6 rounded-md border border-outline-variant bg-surface-lowest p-6;
+  }
+  .card-items {
+    @apply gap-4;
+  }
+  .card-header {
+    @apply flex flex-col gap-1 border-b border-outline-variant pb-4;
+  }
+  .card-header-row {
+    @apply flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4;
+  }
+  .card-title {
+    @apply font-headline text-headline-sm text-on-surface;
+  }
+  .card-desc {
+    @apply text-body-sm text-on-surface-variant;
+  }
+  .card-empty {
+    @apply flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-outline-variant bg-surface-low p-8 text-center;
+  }
+
+  /* ---------- Field ---------- */
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .field-label {
+    @apply text-label-md font-bold text-on-surface;
+  }
+  .field-hint {
+    @apply text-body-sm text-on-surface-variant;
+  }
+  .field-error {
+    @apply text-body-sm text-error;
+  }
+
+  .input {
+    @apply w-full rounded-field border border-outline-variant bg-surface-lowest px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant;
+    @apply transition-colors duration-120 ease-out focus:border-primary focus:ring-1 focus:ring-primary;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-error focus:border-error focus:ring-error;
+  }
+  select.input {
+    @apply pr-10;
+  }
+  select.input-cell{
+    @apply pl-2.5 pr-8;
+  }
+  .input-mono {
+    @apply font-mono text-mono-md;
+  }
+  .input-icon {
+    @apply pl-10;
+  }
+  .input-cell {
+    @apply px-2.5 py-1.5;
+  }
+  .input-num {
+    @apply font-mono text-mono-md text-right tabular-nums;
+  }
+  .field-icon {
+    @apply pointer-events-none absolute left-3 text-[18px] text-on-surface-variant;
+  }
+
+  /* ---------- Tombol ---------- */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-field transition-colors duration-120 ease-out;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+  .btn-primary {
+    @apply px-5 py-2.5 bg-primary text-on-primary hover:bg-primary-container;
+  }
+  .btn-outline {
+    @apply px-5 py-2.5 border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-low;
+  }
+  .btn-tonal {
+    @apply px-4 py-2 bg-secondary-container text-on-secondary-container hover:bg-surface-variant;
+  }
+  .btn-icon {
+    @apply h-9 w-9 text-on-primary hover:bg-primary-container;
+  }
+  .btn-icon-danger {
+    @apply h-8 w-8 text-on-surface-variant hover:bg-error-container hover:text-on-error-container;
+  }
+
+  /* ---------- Tabel item ---------- */
+  .table-wrap {
+    @apply w-full overflow-x-auto rounded-field border border-outline-variant bg-surface-lowest;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left;
+  }
+  .data-table thead {
+    @apply border-b border-outline-variant bg-surface-low;
+  }
+  .data-table th {
+    @apply px-3 py-3 text-label-md font-medium text-on-surface-variant;
+  }
+  .data-table tbody {
+    @apply divide-y divide-outline-variant;
+  }
+  .data-table td {
+    @apply px-3 py-2.5;
+  }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    @apply flex items-center justify-between gap-4 rounded-md border px-4 py-3 text-body-md;
+  }
+  .banner-success {
+    @apply border-success bg-success-container text-on-success-container;
+  }
+  .banner-error {
+    @apply border-error bg-error-container text-on-error-container;
+  }
+}

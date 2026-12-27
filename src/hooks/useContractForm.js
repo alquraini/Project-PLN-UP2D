@@ -77,6 +77,8 @@ export function useContractForm() {
     nama_kontrak: form.nama.trim(),
     nomor_kontrak: form.nomor.trim(),
     tanggal_kontrak: form.tanggal,
+    tanggal_efektif: form.tanggalEfektif,
+    tanggal_selesai: form.tanggalSelesai,
     vendor: form.vendor.trim(),
     direksi_pekerjaan: form.direksi.trim(),
     pengawas_pekerjaan: form.pengawas,

@@ -25,6 +25,12 @@ export function validate(form, items, grandTotal) {
     }
   }
 
+  if (!fields.tanggalEfektif && !fields.tanggalSelesai && form.tanggalSelesai < form.tanggalEfektif) {
+    fields.tanggalSelesai = 'Tanggal selesai tidak boleh sebelum tanggal efektif.';
+    problems.push(fields.tanggalSelesai);
+    focus('tanggal-selesai');
+  }
+
   for (const group of GROUP_KEYS) {
     if (!isGroupActive(group, form.jenis)) continue;
     const label = GROUPS[group].label.toLowerCase();

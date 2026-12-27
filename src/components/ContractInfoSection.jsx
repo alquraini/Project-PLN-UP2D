@@ -28,13 +28,21 @@ export default function ContractInfoSection({ form, errors, setField }) {
           <Input id="nama-kontrak" name="nama_kontrak" type="text" placeholder="Masukkan nama lengkap kontrak" {...bind('nama')} />
         </Field>
 
-        <Field label="Nomor Kontrak" error={errors.fields.nomor}>
+        <Field label="Nomor Kontrak" className="md:col-span-2" error={errors.fields.nomor}>
           <Input id="nomor-kontrak" name="nomor_kontrak" type="text" mono placeholder="Contoh: 0046.SPBL/DAN.01.02/F16090000/2026" {...bind('nomor')} />
         </Field>
 
-        <Field label="Tanggal Kontrak" error={errors.fields.tanggal}>
-          <Input id="tanggal-kontrak" name="tanggal_kontrak" type="date" icon="calendar_today" {...bind('tanggal')} />
-        </Field>
+        <div className="grid grid-cols-1 gap-6 md:col-span-2 md:grid-cols-3">
+          <Field label="Tanggal Kontrak" error={errors.fields.tanggal}>
+            <Input id="tanggal-kontrak" name="tanggal_kontrak" type="date" icon="calendar_today" {...bind('tanggal')} />
+          </Field>
+          <Field label="Tanggal Efektif" error={errors.fields.tanggalEfektif}>
+            <Input id="tanggal-efektif" name="tanggal_efektif" type="date" icon="calendar_today" {...bind('tanggalEfektif')} />
+          </Field>
+          <Field label="Tanggal Selesai" error={errors.fields.tanggalSelesai}>
+            <Input id="tanggal-selesai" name="tanggal_selesai" type="date" icon="calendar_today" {...bind('tanggalSelesai')} />
+          </Field>
+        </div>
       </div>
     </article>
   );

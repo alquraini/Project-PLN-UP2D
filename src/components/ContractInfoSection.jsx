@@ -34,13 +34,13 @@ export default function ContractInfoSection({ form, errors, setField }) {
 
         <div className="grid grid-cols-1 gap-6 md:col-span-2 md:grid-cols-3">
           <Field label="Tanggal Kontrak" error={errors.fields.tanggal}>
-            <Input id="tanggal-kontrak" name="tanggal_kontrak" type="date" icon="calendar_today" {...bind('tanggal')} />
+            <Input id="tanggal-kontrak" name="tanggal_kontrak" type="date" {...bind('tanggal')} />
           </Field>
           <Field label="Tanggal Efektif" error={errors.fields.tanggalEfektif}>
-            <Input id="tanggal-efektif" name="tanggal_efektif" type="date" icon="calendar_today" {...bind('tanggalEfektif')} />
+            <Input id="tanggal-efektif" name="tanggal_efektif" type="date" {...bind('tanggalEfektif')} />
           </Field>
           <Field label="Tanggal Selesai" error={errors.fields.tanggalSelesai}>
-            <Input id="tanggal-selesai" name="tanggal_selesai" type="date" icon="calendar_today" {...bind('tanggalSelesai')} />
+            <Input id="tanggal-selesai" name="tanggal_selesai" type="date" {...bind('tanggalSelesai')} />
           </Field>
         </div>
       </div>

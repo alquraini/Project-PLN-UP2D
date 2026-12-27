@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { GROUPS, GROUP_KEYS, INITIAL_FORM } from '../lib/constants.js';
 import { formatRupiah, todayISO } from '../lib/format.js';
 import { isBlank, lineTotal, makeInitialItems, makeItem, sumItems } from '../lib/items.js';
-import { isGroupActive, validate } from '../lib/validate.js';
+import { isGroupActive, validateInfo, validateItems } from '../lib/validate.js';
 
 const NO_ERRORS = { fields: {}, rows: {}, sections: {} };
 
@@ -24,6 +25,13 @@ export function useContractForm() {
   const [items, setItems] = useState(makeInitialItems);
   const [errors, setErrors] = useState(NO_ERRORS);
   const [banner, setBanner] = useState(null); // { type: 'success' | 'error', text }
+  const [driveFile, setDriveFile] = useState(null); // { id, name, url } hasil upload
+
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // Banner milik satu halaman, hilang saat pindah halaman.
+  useEffect(() => setBanner(null), [pathname]);
 
   // ----- Turunan -----
   const activeGroups = useMemo(() => GROUP_KEYS.filter((g) => isGroupActive(g, form.jenis)), [form.jenis]);
@@ -69,7 +77,7 @@ export function useContractForm() {
     setErrors((e) => ({ ...e, rows: omit(e.rows, id) }));
   };
 
-  // ----- Simpan & Reset -----
+  // ----- Payload -----
   const buildPayload = () => ({
     status: 'draft',
     jenis_kontrak: form.jenis,
@@ -86,7 +94,7 @@ export function useContractForm() {
       activeGroups.map((g) => [
         g,
         items[g].filter((i) => !isBlank(i)).map((i) => ({
-          ...(GROUPS[g].withType && { jenis_item: i.jenis}),
+          ...(GROUPS[g].withType && { jenis_item: i.jenis }),
           nama: i.nama.trim(),
           satuan: i.satuan.trim(),
           volume: Number(i.volume),
@@ -98,31 +106,52 @@ export function useContractForm() {
     total_nilai: grandTotal,
   });
 
-  const submit = (e) => {
-    e.preventDefault();
-    const result = validate(form, items, grandTotal);
+  // ----- Navigasi antar halaman -----
+  // Menerapkan hasil validasi satu halaman. true bila lolos.
+  const check = (result) => {
+    if (result.ok) {
+      setErrors(NO_ERRORS);
+      setBanner(null);
+      return true;
+    }
+    setErrors({ fields: result.fields, rows: result.rows, sections: result.sections });
+    setBanner({ type: 'error', text: `Form belum lengkap: ${result.problems.length} masalah. ${result.problems[0]}` });
+    requestAnimationFrame(() => {
+      const el = result.focusId && document.getElementById(result.focusId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      }
+    });
+    return false;
+  };
 
-    if (!result.ok) {
-      setErrors({ fields: result.fields, rows: result.rows, sections: result.sections });
-      setBanner({ type: 'error', text: `Form belum lengkap: ${result.problems.length} kolom yang wajib diisi.` });
-      requestAnimationFrame(() => {
-        const el = result.focusId && document.getElementById(result.focusId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.focus({ preventScroll: true });
-        }
-      });
+  const nextFromInfo = (e) => {
+    e.preventDefault();
+    if (check(validateInfo(form))) navigate('/item');
+  };
+
+  const nextFromItems = (e) => {
+    e.preventDefault();
+    if (check(validateItems(form, items, grandTotal))) navigate('/upload');
+  };
+
+  // Simpan akhir (halaman 3): dokumen wajib sudah terupload ke Drive.
+  const finish = () => {
+    if (!driveFile) {
+      setBanner({ type: 'error', text: 'Upload dokumen kontrak ke Google Drive terlebih dahulu.' });
       return;
     }
-
-    const payload = buildPayload();
+    const payload = {
+      ...buildPayload(),
+      dokumen: { drive_file_id: driveFile.id, nama_file: driveFile.name, url: driveFile.url },
+    };
     // Titik integrasi backend: ganti dengan fetch('/api/kontrak', { method: 'POST', ... }).
     document.dispatchEvent(new CustomEvent('kontrak:save', { detail: payload }));
     console.log('kontrak:save', payload);
-    setErrors(NO_ERRORS);
     setBanner({
       type: 'success',
-      text: `Kontrak "${payload.nama_kontrak}" (${payload.nomor_kontrak}) dengan total ${formatRupiah(payload.total_nilai)} berhasil dibuat.`,
+      text: `Kontrak "${payload.nama_kontrak}" (${payload.nomor_kontrak}) dengan total ${formatRupiah(payload.total_nilai)} siap disimpan sebagai draft.`,
     });
   };
 
@@ -131,12 +160,14 @@ export function useContractForm() {
     setItems(makeInitialItems());
     setErrors(NO_ERRORS);
     setBanner(null);
+    setDriveFile(null);
+    navigate('/');
   };
 
   return {
-    form, items, errors, banner,
+    form, items, errors, banner, driveFile, setDriveFile,
     activeGroups, subtotals, itemCounts, grandTotal,
     setField, addItem, updateItem, removeItem,
-    submit, reset, closeBanner: () => setBanner(null),
+    nextFromInfo, nextFromItems, finish, reset, closeBanner: () => setBanner(null),
   };
 }

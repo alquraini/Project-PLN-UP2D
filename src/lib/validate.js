@@ -3,33 +3,37 @@ import { isBlank, toNum } from './items.js';
 
 export const isGroupActive = (group, jenis) => GROUPS[group].showFor.includes(jenis);
 
-/**
- * Mengembalikan { ok, fields, rows, sections, problems, focusId }.
- * fields:   { [key]: pesan }
- * rows:     { [itemId]: { nama, satuan, volume, harga } } -> true bila salah
- * sections: { [group]: pesan }
- */
-export function validate(form, items, grandTotal) {
+/** Halaman 1: informasi kontrak & pihak pelaksana. */
+export function validateInfo(form) {
   const fields = {};
+  const problems = [];
+  let focusId = null;
+
+  for (const [key, message, id] of REQUIRED_FIELDS) {
+    if (!String(form[key] ?? '').trim()) {
+      fields[key] = message;
+      problems.push(message);
+      focusId = focusId || id;
+    }
+  }
+
+  // Tanggal selesai tidak boleh sebelum tanggal efektif.
+  if (!fields.tanggalEfektif && !fields.tanggalSelesai && form.tanggalSelesai < form.tanggalEfektif) {
+    fields.tanggalSelesai = 'Tanggal selesai tidak boleh sebelum tanggal efektif.';
+    problems.push(fields.tanggalSelesai);
+    focusId = focusId || 'tanggal-selesai';
+  }
+
+  return { ok: problems.length === 0, fields, rows: {}, sections: {}, problems, focusId };
+}
+
+/** Halaman 2: rincian item. */
+export function validateItems(form, items, grandTotal) {
   const rows = {};
   const sections = {};
   const problems = [];
   let focusId = null;
   const focus = (id) => { focusId = focusId || id; };
-
-  for (const [key, message, id] of REQUIRED_FIELDS) {
-    if (!String(form[key]).trim()) {
-      fields[key] = message;
-      problems.push(message);
-      focus(id);
-    }
-  }
-
-  if (!fields.tanggalEfektif && !fields.tanggalSelesai && form.tanggalSelesai < form.tanggalEfektif) {
-    fields.tanggalSelesai = 'Tanggal selesai tidak boleh sebelum tanggal efektif.';
-    problems.push(fields.tanggalSelesai);
-    focus('tanggal-selesai');
-  }
 
   for (const group of GROUP_KEYS) {
     if (!isGroupActive(group, form.jenis)) continue;
@@ -54,8 +58,7 @@ export function validate(form, items, grandTotal) {
       if (Object.values(bad).some(Boolean)) {
         rows[item.id] = bad;
         invalid = true;
-        const firstBad = Object.keys(bad).find((k) => bad[k]);
-        focus(`${group}-${item.id}-${firstBad}`);
+        focus(`${group}-${item.id}-${Object.keys(bad).find((k) => bad[k])}`);
       }
     }
     if (invalid) {
@@ -68,5 +71,5 @@ export function validate(form, items, grandTotal) {
     problems.push('Total nilai kontrak tidak boleh Rp 0.');
   }
 
-  return { ok: problems.length === 0, fields, rows, sections, problems, focusId };
+  return { ok: problems.length === 0, fields: {}, rows, sections, problems, focusId };
 }

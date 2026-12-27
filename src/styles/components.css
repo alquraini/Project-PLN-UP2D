@@ -118,4 +118,30 @@
   .banner-error {
     @apply border-error bg-error-container text-on-error-container;
   }
+
+  /* ---------- Stepper ---------- */
+   .step {
+    @apply flex flex-1 items-center gap-2 last:flex-none;
+  }
+  .step-dot {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-lowest text-label-md text-on-surface-variant;
+  }
+  .step[data-state="current"] .step-dot,
+  .step[data-state="done"] .step-dot {
+    @apply border-primary bg-primary text-on-primary;
+  }
+  .step-label {
+    @apply text-label-md text-on-surface-variant;
+  }
+  .step[data-state="current"] .step-label {
+    @apply font-semibold text-on-surface;
+  }
+  .step-line {
+    @apply h-px flex-1 bg-outline-variant;
+  }
+
+  /* ---------- Upload ---------- */
+  .dropzone {
+    @apply flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-outline-variant bg-surface-low p-8 text-center;
+  }
 }

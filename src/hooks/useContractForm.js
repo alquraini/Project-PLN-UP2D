@@ -115,7 +115,7 @@ export function useContractForm() {
       return true;
     }
     setErrors({ fields: result.fields, rows: result.rows, sections: result.sections });
-    setBanner({ type: 'error', text: `Form belum lengkap: ${result.problems.length} masalah. ${result.problems[0]}` });
+    setBanner({ type: 'error', text: `Form belum lengkap: ${result.problems.length} kolom yang perlu diisi.`});
     requestAnimationFrame(() => {
       const el = result.focusId && document.getElementById(result.focusId);
       if (el) {

@@ -1,4 +1,4 @@
-import { GROUPS, JENIS_ITEM_OPTIONS } from '../lib/constants.js';
+import { GROUPS, JENIS_ITEM_OPTIONS, SATUAN_OPTIONS } from '../lib/constants.js';
 import { formatRupiah } from '../lib/format.js';
 import { lineTotal, sumItems } from '../lib/items.js';
 import Icon from './Icon.jsx';
@@ -32,7 +32,12 @@ function ItemRow({ group, item, errors = {}, onChange, onRemove }) {
         <input type="text" className="input input-cell" placeholder={cfg.namePlaceholder} {...bind('nama')} />
       </td>
       <td>
-        <input type="text" className="input input-cell" placeholder={cfg.unitPlaceholder} {...bind('satuan')} />
+        <select className="input input-cell" aria-label="Satuan" {...bind('satuan')}>
+          <option value="" disabled>Pilih satuan</option>
+          {SATUAN_OPTIONS.map((s) => (
+            <option key={s} value={s}>{s}</option>
+          ))}
+        </select>
       </td>
       <td>
         <input type="number" min="0" step="any" className="input input-cell input-num" {...bind('volume')} />

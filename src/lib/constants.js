@@ -68,6 +68,14 @@ export const JENIS_ITEM_OPTIONS = [
   { value: 'jasa', label: 'Jasa' },
 ]
 
+export const SATUAN_OPTIONS = [
+  'Buah', 'Bungkus', 'Botol',  
+  'Dus', 'Ekor', 'Galon', 'Gram',
+  'Ikat', 'Karton', 'Kaleng', 'Kilogram', 'Kotak',
+  'Liter', 'Lusin', 'Pak', 'Paket', 'Pasang', 'Porsi', 'Potong', 
+  'Rol', 'Sachet','Sak', 'Set', 'Sisir', 'Unit'
+]
+
 export const INITIAL_FORM = {
   jenis: '',
   tipe: '',

@@ -151,7 +151,7 @@ export function useContractForm() {
     console.log('kontrak:save', payload);
     setBanner({
       type: 'success',
-      text: `Kontrak "${payload.nama_kontrak}" (${payload.nomor_kontrak}) dengan total ${formatRupiah(payload.total_nilai)} siap disimpan sebagai draft.`,
+      text: `Kontrak "${payload.nama_kontrak}" (${payload.nomor_kontrak}) dengan total ${formatRupiah(payload.total_nilai)}  berhasil disimpan.`,
     });
   };
 
